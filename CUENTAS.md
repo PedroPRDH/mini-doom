@@ -5,4 +5,4 @@
    Settings → Authorized domains: agregar `pedroprdh.github.io`.
 3. Build → Firestore Database → Crear base de datos (modo producción) → pestaña **Reglas** → pegar el contenido de `firestore.rules` → Publicar.
 4. Project settings → General → Tus apps → Web (`</>`) → registrar app → copiar el objeto `firebaseConfig`.
-5. Pasarle ese objeto a Claude para incrustarlo en el juego (no son claves secretas: la seguridad la dan las reglas).
+5. Incrustar ese objeto `firebaseConfig` en `index.html` (no son claves secretas: la seguridad la dan las reglas de Firestore).

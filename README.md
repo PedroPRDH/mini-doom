@@ -1,6 +1,8 @@
 # Mini Doom
 
-Un clon de Doom para celular y PC, hecho con Three.js. Todo el juego vive en un único archivo (`index.html`, versión actual `v94`): modelos 3D, texturas, música y efectos de sonido van incluidos, así que funciona sin conexión (salvo las cuentas y la clasificatoria).
+Un clon de Doom para celular y PC, hecho con Three.js. Todo el juego vive en un único archivo (`index.html`, versión actual `v95`): modelos 3D, texturas, música y efectos de sonido van incluidos, así que funciona sin conexión (salvo las cuentas y la clasificatoria).
+
+Cada actualización suma `+1` a la versión (`v95`, `v96`, …); en `package.json` y `electron/package.json` se refleja como `0.95.0` por el requisito `X.Y.Z` de npm y Electron.
 
 Proyecto personal, sin fines comerciales.
 
@@ -30,7 +32,7 @@ Cada push a `main` regenera automáticamente la web, el APK y el `.exe`.
 - **Rueda de armas**: mantener ARMA (o `Q`) abre un selector radial con el mundo en cámara lenta (o en pausa, desde Ajustes).
 - **Pantalla de carga** con barra de progreso y consejos, **guardado** automático al empezar cada nivel y botón *Continuar*.
 - **Modo rejugar**: al terminar el juego se puede elegir cualquier nivel y jugarlo con el equipamiento desbloqueado.
-- **Cuentas y clasificatoria**: ingreso con Google (solo en la web) o con correo y contraseña. Ranking global en 7 categorías: monstruos eliminados, juegos completados, victorias contra el Icono del Pecado, El Dínamo, cables, niveles superados y muertes.
+- **Cuentas y clasificatoria**: ingreso con Google (solo en la web) o con correo y contraseña. Ranking global en 8 categorías: monstruos eliminados, juegos completados, victorias contra el Icono del Pecado, El Dínamo, cables, La Reina del Vacío, niveles superados y muertes.
 
 ## Controles
 
