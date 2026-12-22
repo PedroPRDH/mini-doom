@@ -1,6 +1,6 @@
 {
   "name": "minidoom-pc",
-  "version": "1.0.0",
+  "version": "0.95.0",
   "description": "Mini Doom para PC",
   "main": "main.js",
   "author": "PedroPRDH",

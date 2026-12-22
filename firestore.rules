@@ -10,24 +10,31 @@ service cloud.firestore {
             && request.resource.data.name.size() >= 1
             && request.resource.data.name.size() <= 16;
       }
+      function camposValidos() {
+        return request.resource.data.keys().hasOnly(['name', 'upd', 'kills', 'wins', 'icon', 'lv', 'deaths', 'dyn', 'cab', 'queen'])
+            && (!('upd' in request.resource.data) || request.resource.data.upd is timestamp);
+      }
+      function inicial(c, tope) {
+        return request.resource.data.get(c, 0) is int
+            && request.resource.data.get(c, 0) >= 0
+            && request.resource.data.get(c, 0) <= tope;
+      }
       // cada contador solo puede subir, y con un tope razonable por escritura
       function sube(c, tope) {
         return request.resource.data.get(c, 0) is int
             && request.resource.data.get(c, 0) >= resource.data.get(c, 0)
             && request.resource.data.get(c, 0) - resource.data.get(c, 0) <= tope;
       }
-      allow create: if request.auth != null && request.auth.uid == uid && nombreValido()
-          && request.resource.data.get('kills', 0) <= 3000
-          && request.resource.data.get('wins', 0) <= 20
-          && request.resource.data.get('icon', 0) <= 50
-          && request.resource.data.get('lv', 0) <= 200
-          && request.resource.data.get('deaths', 0) <= 1000
-          && request.resource.data.get('dyn', 0) <= 50
-          && request.resource.data.get('cab', 0) <= 5000;
-      allow update: if request.auth != null && request.auth.uid == uid && nombreValido()
+      allow create: if request.auth != null && request.auth.uid == uid
+          && nombreValido() && camposValidos()
+          && inicial('kills', 3000) && inicial('wins', 20) && inicial('icon', 50)
+          && inicial('lv', 200) && inicial('deaths', 1000)
+          && inicial('dyn', 50) && inicial('cab', 5000) && inicial('queen', 50);
+      allow update: if request.auth != null && request.auth.uid == uid
+          && nombreValido() && camposValidos()
           && sube('kills', 3000) && sube('wins', 20) && sube('icon', 50)
           && sube('lv', 200) && sube('deaths', 1000)
-          && sube('dyn', 50) && sube('cab', 5000);
+          && sube('dyn', 50) && sube('cab', 5000) && sube('queen', 50);
       allow delete: if false;
     }
   }

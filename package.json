@@ -1,6 +1,6 @@
 {
  "name": "mini-doom",
- "version": "5.0.0",
+ "version": "0.95.0",
  "private": true,
  "dependencies": {
   "@capacitor/android": "^6.1.2",

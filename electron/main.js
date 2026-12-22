@@ -13,7 +13,7 @@ app.commandLine.appendSwitch('force_high_performance_gpu');
 // Servidor local (127.0.0.1) para que las cuentas online funcionen (no funcionan desde file://)
 function servir(cb) {
   const dir = path.join(__dirname, 'app');
-  const mime = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.js': 'text/javascript', '.json': 'application/json' };
+  const mime = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json; charset=utf-8' };
   const srv = http.createServer((q, r) => {
     let f = path.join(dir, decodeURIComponent(q.url.split('?')[0]));
     if (q.url === '/' || f.endsWith(path.sep)) f = path.join(dir, 'index.html');
